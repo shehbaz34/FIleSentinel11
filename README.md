@@ -60,7 +60,8 @@ If a model file is missing, the app shows it as **unavailable** and never fakes 
 | EXE | EMBER 2018 | Random Forest | 0.967 (0.952 on newer samples) | 0.026 |
 
 The text, PDF and APK model files are included in the repository. The EXE model (~100 MB) is too large
-for git: rebuild it, or download it from the project's GitHub release into `trained_models/exe/`.
+for git: download `FileGuard_EXE_model_v1.0.zip` from the project's GitHub **Releases** page and extract it
+into the project folder (it contains `trained_models/exe/model.joblib`), or rebuild it with the command below.
 
 ```bat
 .venv\Scripts\python machine_learning\text\train_text.py
