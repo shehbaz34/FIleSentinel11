@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+node_modules/
+frontend/dist/
+backend/*.db
+backend/tmp_uploads/
+backend/sanitized_outputs/
+# Datasets are downloaded separately (licences / size)
+datasets/**
+!datasets/**/
+!datasets/**/README.md
+# Trained models: the small ones (text, pdf, apk) are committed so a fresh clone works.
+# The EXE model (~100 MB) exceeds GitHub's file-size limit; rebuild it with
+# machine_learning/exe/train_exe.py or download it from the GitHub release.
+trained_models/exe/model.joblib
+# Local tool settings and scratch files
+.claude/settings.local.json
+*.log
+demo_files/

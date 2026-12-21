@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-21T10:55:23.209312+00:00",
+  "model_version": "exe-Random Forest-202612211053",
+  "directory": "C:\\Windows\\System32",
+  "files_scored": 400,
+  "files_failed_to_parse": 0,
+  "threshold": 0.5,
+  "flagged_as_malicious": 0,
+  "local_false_positive_rate": 0.0,
+  "highest_scoring": [
+    {
+      "file": "AutoCatHost.exe",
+      "probability": 0.2667
+    },
+    {
+      "file": "colorcpl.exe",
+      "probability": 0.2233
+    },
+    {
+      "file": "RelPost.exe",
+      "probability": 0.22
+    },
+    {
+      "file": "resmon.exe",
+      "probability": 0.2167
+    },
+    {
+      "file": "MSchedExe.exe",
+      "probability": 0.2133
+    },
+    {
+      "file": "msiexec.exe",
+      "probability": 0.2067
+    },
+    {
+      "file": "pnputil.exe",
+      "probability": 0.2067
+    },
+    {
+      "file": "BitLockerWizardElev.exe",
+      "probability": 0.2033
+    },
+    {
+      "file": "DpiScaling.exe",
+      "probability": 0.2033
+    },
+    {
+      "file": "eventvwr.exe",
+      "probability": 0.2
+    },
+    {
+      "file": "OneDriveSetup.exe",
+      "probability": 0.2
+    },
+    {
+      "file": "esentutl.exe",
+      "probability": 0.1933
+    },
+    {
+      "file": "RMActivate_ssp.exe",
+      "probability": 0.1933
+    },
+    {
+      "file": "RMActivate_ssp_isv.exe",
+      "probability": 0.1933
+    },
+    {
+      "file": "mobsync.exe",
+      "probability": 0.19
+    }
+  ],
+  "note": "Presumed-benign Microsoft system executables, not part of EMBER. Narrow sample; measures training/serving feature skew and temporal drift, not general accuracy."
+}

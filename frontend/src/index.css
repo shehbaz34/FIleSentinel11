@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/*
+  FileGuard AI design tokens — dark navy / charcoal with a blue accent.
+  Chart series colours were validated for colour-vision deficiency and
+  contrast against the card surface (#111a2e).
+*/
+@theme {
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --color-page: #0a0f1c;
+  --color-surface: #111a2e;
+  --color-surface-2: #16213a;
+  --color-surface-3: #1c2945;
+  --color-line: #22304d;
+  --color-line-strong: #2e3f63;
+  --color-ink: #e8edf7;
+  --color-ink-2: #a3b1cc;
+  --color-ink-3: #7584a3;
+  --color-accent: #3b8cf0;
+  --color-accent-strong: #2370cd;
+  --color-accent-soft: #3b8cf01f;
+
+  /* Status (reserved for risk levels; always paired with icon + label) */
+  --color-risk-low: #0aac23;
+  --color-risk-suspicious: #fbb315;
+  --color-risk-high: #dc3c3d;
+  --color-risk-inconclusive: #8a94a8;
+
+  /* Categorical chart series (dark mode steps) */
+  --color-series-1: #338ced;
+  --color-series-2: #e76624;
+  --color-series-3: #00a888;
+  --color-series-4: #d28e05;
+  --color-series-5: #e24d8b;
+  --color-series-6: #0aac23;
+  --color-series-7: #9887ef;
+
+  --radius-card: 14px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #15274a 0%, transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, #101f3d 0%, transparent 55%),
+    var(--color-page);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #3b8cf055;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fg-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fg-fade-up 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Recharts: keep chart chrome recessive */
+.recharts-cartesian-grid line {
+  stroke: #1f2b45;
+}
+.recharts-text {
+  fill: var(--color-ink-3);
+  font-size: 12px;
+}
+.recharts-tooltip-cursor {
+  fill: #ffffff08;
+}

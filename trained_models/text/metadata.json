@@ -1,0 +1,202 @@
+{
+  "key": "text",
+  "algorithm": "Logistic Regression",
+  "version": "202612210917",
+  "kind": "text",
+  "trained_at": "2026-12-21T09:17:35.075265+00:00",
+  "threshold": 0.5,
+  "feature_names": [],
+  "dataset": {
+    "name": "SMS Spam Collection",
+    "sources": [
+      {
+        "name": "SMS Spam Collection",
+        "rows": 5574,
+        "language": "en",
+        "license": "CC BY 4.0",
+        "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection"
+      }
+    ],
+    "label_positive": "spam / scam",
+    "deduplication": {
+      "rows_before": 5574,
+      "exact_duplicates_removed": 403,
+      "conflicting_label_rows_removed": 0,
+      "rows_after": 5171
+    },
+    "split": {
+      "train": 3619,
+      "validation": 776,
+      "test": 776
+    },
+    "class_balance": {
+      "0": 4518,
+      "1": 653
+    }
+  },
+  "metrics": {
+    "accuracy": 0.991,
+    "precision": 1.0,
+    "recall": 0.9286,
+    "f1": 0.963,
+    "false_positive_rate": 0.0,
+    "confusion_matrix": {
+      "tn": 678,
+      "fp": 0,
+      "fn": 7,
+      "tp": 91
+    },
+    "support": 776,
+    "roc_auc": 0.998
+  },
+  "validation_metrics": {
+    "accuracy": 0.9923,
+    "precision": 0.9792,
+    "recall": 0.9592,
+    "f1": 0.9691,
+    "false_positive_rate": 0.0029,
+    "confusion_matrix": {
+      "tn": 676,
+      "fp": 2,
+      "fn": 4,
+      "tp": 94
+    },
+    "support": 776,
+    "roc_auc": 0.998
+  },
+  "inference_ms_per_sample": 1.0,
+  "comparison": [
+    {
+      "algorithm": "Logistic Regression",
+      "validation": {
+        "accuracy": 0.9923,
+        "precision": 0.9792,
+        "recall": 0.9592,
+        "f1": 0.9691,
+        "false_positive_rate": 0.0029,
+        "confusion_matrix": {
+          "tn": 676,
+          "fp": 2,
+          "fn": 4,
+          "tp": 94
+        },
+        "support": 776,
+        "roc_auc": 0.998
+      },
+      "test": {
+        "accuracy": 0.991,
+        "precision": 1.0,
+        "recall": 0.9286,
+        "f1": 0.963,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 678,
+          "fp": 0,
+          "fn": 7,
+          "tp": 91
+        },
+        "support": 776,
+        "roc_auc": 0.998
+      },
+      "train_seconds": 0.51,
+      "inference_ms_per_sample": 1.0
+    },
+    {
+      "algorithm": "Complement Naive Bayes",
+      "validation": {
+        "accuracy": 0.9884,
+        "precision": 0.9495,
+        "recall": 0.9592,
+        "f1": 0.9543,
+        "false_positive_rate": 0.0074,
+        "confusion_matrix": {
+          "tn": 673,
+          "fp": 5,
+          "fn": 4,
+          "tp": 94
+        },
+        "support": 776,
+        "roc_auc": 0.9946
+      },
+      "test": {
+        "accuracy": 0.9845,
+        "precision": 0.93,
+        "recall": 0.949,
+        "f1": 0.9394,
+        "false_positive_rate": 0.0103,
+        "confusion_matrix": {
+          "tn": 671,
+          "fp": 7,
+          "fn": 5,
+          "tp": 93
+        },
+        "support": 776,
+        "roc_auc": 0.9945
+      },
+      "train_seconds": 0.47,
+      "inference_ms_per_sample": 1.182
+    },
+    {
+      "algorithm": "Linear SVM (calibrated)",
+      "validation": {
+        "accuracy": 0.9923,
+        "precision": 0.9792,
+        "recall": 0.9592,
+        "f1": 0.9691,
+        "false_positive_rate": 0.0029,
+        "confusion_matrix": {
+          "tn": 676,
+          "fp": 2,
+          "fn": 4,
+          "tp": 94
+        },
+        "support": 776,
+        "roc_auc": 0.9977
+      },
+      "test": {
+        "accuracy": 0.991,
+        "precision": 1.0,
+        "recall": 0.9286,
+        "f1": 0.963,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 678,
+          "fp": 0,
+          "fn": 7,
+          "tp": 91
+        },
+        "support": 776,
+        "roc_auc": 0.9982
+      },
+      "train_seconds": 0.56,
+      "inference_ms_per_sample": 1.95
+    }
+  ],
+  "selection_rule": "highest validation F1, ties broken by lower FPR",
+  "environment": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26100-SP0"
+  },
+  "per_language": {
+    "en": {
+      "accuracy": 0.991,
+      "precision": 1.0,
+      "recall": 0.9286,
+      "f1": 0.963,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": {
+        "tn": 678,
+        "fp": 0,
+        "fn": 7,
+        "tp": 91
+      },
+      "support": 776,
+      "roc_auc": 0.998,
+      "sufficient_data": true
+    }
+  },
+  "languages": [
+    "en"
+  ],
+  "note": "The ML classifier is applied only to languages listed in 'languages'. Other languages use rule-based indicators until labelled data is added."
+}

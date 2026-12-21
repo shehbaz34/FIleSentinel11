@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-21T09:42:12.921375+00:00",
+  "task": "Text scam/spam detection: rules vs ML vs hybrid",
+  "dataset": "SMS Spam Collection",
+  "test_rows": 776,
+  "positives": 98,
+  "model_version": "text-Logistic Regression-202612210917",
+  "decision_rule": {
+    "rules": "risk score > 30",
+    "ml": "probability >= 0.5",
+    "hybrid": "risk score > 30"
+  },
+  "methods": {
+    "Rules + signatures": {
+      "accuracy": 0.8737,
+      "precision": 0.5,
+      "recall": 0.0102,
+      "f1": 0.02,
+      "false_positive_rate": 0.0015,
+      "confusion_matrix": {
+        "tn": 677,
+        "fp": 1,
+        "fn": 97,
+        "tp": 1
+      },
+      "support": 776,
+      "roc_auc": 0.6137
+    },
+    "ML only": {
+      "accuracy": 0.991,
+      "precision": 1.0,
+      "recall": 0.9286,
+      "f1": 0.963,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": {
+        "tn": 678,
+        "fp": 0,
+        "fn": 7,
+        "tp": 91
+      },
+      "support": 776,
+      "roc_auc": 0.998
+    },
+    "Hybrid (FileGuard)": {
+      "accuracy": 0.9897,
+      "precision": 0.9688,
+      "recall": 0.949,
+      "f1": 0.9588,
+      "false_positive_rate": 0.0044,
+      "confusion_matrix": {
+        "tn": 675,
+        "fp": 3,
+        "fn": 5,
+        "tp": 93
+      },
+      "support": 776,
+      "roc_auc": 0.9982
+    }
+  },
+  "avg_ms_per_message": {
+    "rules": 0.32,
+    "hybrid": 22.42
+  },
+  "notes": [
+    "Same held-out test split as the deployed model (seed 42); English SMS only.",
+    "ROC AUC for rules/hybrid is computed from the 0-100 risk score as a ranking.",
+    "The rule set was written for scam messages generally, not tuned on this dataset."
+  ]
+}
