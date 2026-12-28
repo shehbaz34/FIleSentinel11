@@ -1,7 +1,7 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 /*
-  FileGuard AI design tokens — dark navy / charcoal with a blue accent.
+  FIleSentinel design tokens â€” dark navy / charcoal with a blue accent.
   Chart series colours were validated for colour-vision deficiency and
   contrast against the card surface (#111a2e).
 */
@@ -9,18 +9,18 @@
   --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
 
-  --color-page: #0a0f1c;
-  --color-surface: #111a2e;
-  --color-surface-2: #16213a;
-  --color-surface-3: #1c2945;
-  --color-line: #22304d;
-  --color-line-strong: #2e3f63;
+  --color-page: #080b10;
+  --color-surface: #0d1119;
+  --color-surface-2: #121824;
+  --color-surface-3: #181f2d;
+  --color-line: #252a36;
+  --color-line-strong: #363d4d;
   --color-ink: #e8edf7;
   --color-ink-2: #a3b1cc;
   --color-ink-3: #7584a3;
-  --color-accent: #3b8cf0;
-  --color-accent-strong: #2370cd;
-  --color-accent-soft: #3b8cf01f;
+  --color-accent: #20b7ad;
+  --color-accent-strong: #168e87;
+  --color-accent-soft: #20b7ad1f;
 
   /* Status (reserved for risk levels; always paired with icon + label) */
   --color-risk-low: #0aac23;
@@ -37,7 +37,7 @@
   --color-series-6: #0aac23;
   --color-series-7: #9887ef;
 
-  --radius-card: 14px;
+  --radius-card: 5px;
 }
 
 :root {
@@ -52,10 +52,11 @@ body,
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, #15274a 0%, transparent 60%),
-    radial-gradient(900px 500px at 100% 0%, #101f3d 0%, transparent 55%),
-    var(--color-page);
+  background-color: var(--color-page);
+  background-image:
+    linear-gradient(rgba(118, 35, 35, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(118, 35, 35, 0.16) 1px, transparent 1px);
+  background-size: 40px 40px;
   background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -100,7 +101,7 @@ body {
 
 /* Recharts: keep chart chrome recessive */
 .recharts-cartesian-grid line {
-  stroke: #1f2b45;
+  stroke: #252a36;
 }
 .recharts-text {
   fill: var(--color-ink-3);

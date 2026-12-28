@@ -1,6 +1,5 @@
-import { FileUp, UploadCloud } from "lucide-react";
+import { UploadCloud } from "lucide-react";
 import { useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { cn, formatBytes } from "@/lib/utils";
 
 const ACCEPT = ".pdf,.apk,.exe,.txt,.docx,.zip,.eml";
@@ -40,22 +39,21 @@ export function FileDropzone({
         if (!disabled) handle(e.dataTransfer.files);
       }}
       className={cn(
-        "group relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed text-center transition-colors",
-        compact ? "gap-3 px-6 py-8" : "gap-4 px-6 py-14",
+        "group relative flex flex-col items-center justify-center rounded-[3px] border border-dashed text-center transition-colors",
+        compact ? "gap-3 px-6 py-8" : "gap-3 px-6",
+        !compact && "h-[210px]",
         over ? "border-accent bg-accent-soft" : "border-line-strong bg-surface-2/60 hover:border-accent/60",
         disabled && "opacity-60",
       )}
     >
-      <div className="flex size-14 items-center justify-center rounded-2xl border border-accent/30 bg-accent-soft">
-        <UploadCloud className="size-7 text-accent" aria-hidden />
-      </div>
+      {!compact && <UploadCloud className="hidden size-7 text-accent" aria-hidden />}
       <div>
-        <p className="text-base font-medium text-ink">Drag & drop a file here</p>
-        <p className="mt-1 text-sm text-ink-3">PDF, APK, EXE, TXT, DOCX, ZIP or EML · up to {maxMb} MB</p>
+        <p className="text-[17px] font-medium text-ink">Drag &amp; drop a file here, or click to browse</p>
+        <p className="mt-1 text-[14px] text-ink-3">PDF, APK, EXE, TXT, DOCX, ZIP, EML (up to {maxMb} MB)</p>
       </div>
-      <Button type="button" variant="secondary" disabled={disabled} onClick={() => input.current?.click()}>
-        <FileUp /> Browse files
-      </Button>
+      <button type="button" disabled={disabled} onClick={() => input.current?.click()} className="mt-1 border border-line-strong bg-transparent px-3 py-2 text-[13px] font-medium text-ink">
+        [ Browse Files ]
+      </button>
       {picked && (
         <p className="text-xs text-ink-2">
           Selected: <span className="font-medium text-ink">{picked.name}</span> ({formatBytes(picked.size)})

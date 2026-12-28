@@ -1,8 +1,7 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Spinner } from "@/components/common";
 import { AppShell } from "@/components/layout/AppShell";
-import HomePage from "@/pages/HomePage";
 import PlannedPage from "@/pages/PlannedPage";
 
 // Chart-heavy pages are loaded on demand to keep the first load small.
@@ -21,7 +20,7 @@ export default function App() {
       <Suspense fallback={<Spinner />}>
         <Routes>
           <Route element={<AppShell />}>
-            <Route index element={<HomePage />} />
+            <Route index element={<Navigate to="/scan" replace />} />
             <Route path="scan" element={<ScannerPage />} />
             <Route path="results/:id" element={<ResultsPage />} />
             <Route path="dashboard" element={<DashboardPage />} />

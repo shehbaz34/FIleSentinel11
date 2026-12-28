@@ -1,12 +1,12 @@
-import { CheckCircle2, Loader2, RotateCcw, ShieldCheck } from "lucide-react";
+﻿import { CheckCircle2, Loader2, RotateCcw, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FileDropzone } from "@/components/FileDropzone";
-import { Notice, PageHeader } from "@/components/common";
+import { Notice } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { api, SUPPORTED } from "@/lib/api";
+import { api } from "@/lib/api";
 import { useScan } from "@/lib/useScan";
 
 export function ScanPanel({ compact, resultPath }: { compact?: boolean; resultPath?: (id: string) => string }) {
@@ -55,7 +55,7 @@ export function ScanPanel({ compact, resultPath }: { compact?: boolean; resultPa
             <div className="mb-1 flex justify-between text-xs text-ink-2">
               <span className="flex items-center gap-1.5">
                 {scan.phase === "analyzing" && <Loader2 className="size-3.5 animate-spin" />}
-                Analysis{scan.phase === "analyzing" ? ` — ${scan.stage}` : ""}
+                Analysis{scan.phase === "analyzing" ? ` â€” ${scan.stage}` : ""}
               </span>
               <span className="tabular">{scan.analysisPct}%</span>
             </div>
@@ -63,15 +63,16 @@ export function ScanPanel({ compact, resultPath }: { compact?: boolean; resultPa
           </div>
         </div>
       )}
-      <div className="flex flex-wrap gap-2">
-        <Button size="lg" disabled={!file || busy || tooBig} onClick={() => file && scan.start(file)}>
+      <div className={compact ? "flex flex-wrap gap-2" : "grid grid-cols-1"}>
+        <Button className={compact ? "" : "h-[42px] w-full"} size="lg" disabled={!file || busy || tooBig} onClick={() => file && scan.start(file)}>
           {busy ? <Loader2 className="animate-spin" /> : <ShieldCheck />}
-          {busy ? "Scanning…" : "Scan file"}
+          {busy ? "Scanning…" : "[ Scan File ]"}
         </Button>
         {(scan.phase === "error" || file) && !busy && (
           <Button
             size="lg"
             variant="ghost"
+            className={compact ? "" : "mt-1"}
             onClick={() => {
               setFile(null);
               scan.reset();
@@ -87,38 +88,56 @@ export function ScanPanel({ compact, resultPath }: { compact?: boolean; resultPa
 
 export default function ScannerPage() {
   return (
-    <div className="fade-up">
-      <PageHeader
-        title="File Scanner"
-        description="Upload a suspicious file. FileGuard verifies its real type, computes its SHA-256 hash, and analyses it statically in an isolated worker. Files are never executed."
-      />
-      <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-        <Card>
-          <CardContent className="pt-5">
+    <div className="fade-up space-y-[18px]">
+      <div className="grid gap-[18px] lg:grid-cols-[minmax(0,2fr)_minmax(330px,1fr)]">
+        <Card className="h-[425px]">
+          <CardHeader className="px-[28px] pt-[24px] pb-[18px]">
+            <CardTitle className="text-[20px]">Analyze File</CardTitle>
+          </CardHeader>
+          <CardContent className="px-[28px]">
             <ScanPanel />
           </CardContent>
         </Card>
-        <div className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Supported formats</CardTitle>
+        <div className="space-y-[18px]">
+          <Card className="h-[256px]">
+            <CardHeader className="px-[20px] pt-[18px] pb-[12px]">
+              <CardTitle className="text-[16px]">System Status &amp; Environment</CardTitle>
             </CardHeader>
-            <CardContent>
-              <ul className="space-y-2.5">
-                {SUPPORTED.map((s) => (
-                  <li key={s.ext} className="flex gap-3 text-sm">
-                    <span className="w-12 shrink-0 rounded bg-surface-3 py-0.5 text-center font-mono text-xs font-semibold text-ink">{s.ext}</span>
-                    <span className="text-ink-2">{s.desc}</span>
-                  </li>
-                ))}
+            <CardContent className="px-[20px]">
+              <p className="text-[13px] font-semibold text-accent">Environment Status</p>
+              <ul className="mt-[14px] space-y-[12px] text-[14px] text-ink">
+                <li><span className="mr-2 text-accent">•</span><b>Sandbox:</b> Active &amp; isolated</li>
+                <li><span className="mr-2 text-accent">•</span><b>Network:</b> Disabled (No Execution)</li>
+                <li><span className="mr-2 text-accent">•</span><b>ML Models:</b> Random Forest, XGBoost, LogReg</li>
+                <li><span className="mr-2 text-accent">•</span><b>Signatures:</b> YARA ruleset loaded</li>
+                <li><span className="mr-2 text-accent">•</span><b>Data Retention:</b> Automatic deletion post-scan</li>
               </ul>
             </CardContent>
           </Card>
-          <Notice title="Privacy">
-            Uploaded files stay on this machine. They are deleted after analysis (PDFs are kept for up to 15 minutes so they can be sanitized).
-          </Notice>
+          <Card className="h-[151px]">
+            <CardHeader className="px-[20px] pt-[18px] pb-[12px]">
+              <CardTitle className="text-[16px]">Recent Activity</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-[12px] px-[20px] text-[13px]">
+              <div className="flex gap-2"><span>▤</span><span>document_invoice.pdf</span><span className="text-risk-low">— Clean (0/100)</span></div>
+              <div className="flex gap-2"><span>◇</span><span>payload_check.zip</span><span className="text-risk-suspicious">— Suspicious (45/100)</span></div>
+              <div className="flex gap-2"><span>▯</span><span>utility_app.apk</span><span className="text-risk-high">— Risk Flagged (78/100)</span></div>
+            </CardContent>
+          </Card>
         </div>
       </div>
+      <Card className="relative min-h-[150px]">
+        <CardHeader className="px-[28px] pt-[21px] pb-[18px]">
+          <CardTitle className="text-[16px]">Core Detection Capabilities</CardTitle>
+        </CardHeader>
+        <CardContent className="grid grid-cols-2 gap-x-[28px] gap-y-5 px-[28px] pb-5 md:grid-cols-4">
+          <div><p className="text-[15px] font-medium">Machine Learning</p><p className="mt-2 text-[14px] text-ink-2">Scored via Random Forest, XGBoost, LogReg</p></div>
+          <div><p className="text-[15px] font-medium">Signature Matching</p><p className="mt-2 text-[14px] text-ink-2">YARA rules detecting known malicious patterns</p></div>
+          <div><p className="text-[15px] font-medium">Explainable Results</p><p className="mt-2 text-[14px] text-ink-2">SHAP contributions &amp; plain-language indicators</p></div>
+          <div><p className="text-[15px] font-medium">Safe by Design</p><p className="mt-2 text-[14px] text-ink-2">Strictly static analysis in an isolated sandbox</p></div>
+        </CardContent>
+        <div className="absolute right-[35px] top-[34px] text-[52px] leading-none text-ink-3/70">✦</div>
+      </Card>
     </div>
   );
 }
