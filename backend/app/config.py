@@ -1,7 +1,7 @@
-"""
-Central configuration for FileGuard AI.
+﻿"""
+Central configuration for FIleSentinel.
 
-All values can be overridden with environment variables (prefix FILEGUARD_)
+All values can be overridden with environment variables (prefix FILESENTINEL_)
 or a .env file in the project root. See .env.example.
 """
 from __future__ import annotations
@@ -17,16 +17,16 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_prefix="FILEGUARD_",
+        env_prefix="FILESENTINEL_",
         env_file=str(PROJECT_ROOT / ".env"),
         extra="ignore",
     )
 
-    app_name: str = "FileGuard AI"
+    app_name: str = "FIleSentinel"
     version: str = "0.2.0"
 
     # --- Storage -----------------------------------------------------------
-    database_url: str = f"sqlite:///{(PROJECT_ROOT / 'backend' / 'fileguard.db').as_posix()}"
+    database_url: str = f"sqlite:///{(PROJECT_ROOT / 'backend' / 'filesentinel.db').as_posix()}"
     temp_dir: Path = PROJECT_ROOT / "backend" / "tmp_uploads"
     sanitized_dir: Path = PROJECT_ROOT / "backend" / "sanitized_outputs"
     models_dir: Path = PROJECT_ROOT / "trained_models"
@@ -56,7 +56,13 @@ class Settings(BaseSettings):
     # --- HTTP --------------------------------------------------------------
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     # Host-header allow-list (protects the localhost API against DNS-rebinding attacks).
-    allowed_hosts: list[str] = ["localhost", "127.0.0.1", "testserver"]
+    allowed_hosts: list[str] = [
+    "localhost",
+    "127.0.0.1",
+    "testserver",
+    "p01--filesentinelhost--xsr6h46s2kv8.code.run",
+    "*.code.run",
+]
     rate_limit_per_minute: int = 30  # applies to upload/analysis endpoints
 
     @property
