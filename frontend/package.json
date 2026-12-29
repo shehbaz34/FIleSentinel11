@@ -1,5 +1,5 @@
-{
-  "name": "fileguard-ai-frontend",
+﻿{
+  "name": "filesentinel-frontend",
   "private": true,
   "version": "0.2.0",
   "type": "module",
@@ -40,5 +40,8 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
+  },
+  "optionalDependencies": {
+    "lightningcss-win32-x64-msvc": "^1.33.0"
   }
 }

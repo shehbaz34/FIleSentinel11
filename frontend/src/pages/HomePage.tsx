@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArrowRight,
   BrainCircuit,
   FileSearch,
@@ -33,7 +33,7 @@ const STEPS = [
   { title: "Upload", text: "Drop a file. Size and real type are validated." },
   { title: "Identify & hash", text: "Magic bytes reveal the true format; SHA-256 fingerprints it." },
   { title: "Analyse", text: "Format-specific features, YARA signatures and ML run in isolation." },
-  { title: "Score & explain", text: "A 0–100 hybrid risk score with the reasons behind it." },
+  { title: "Score & explain", text: "A 0â€“100 hybrid risk score with the reasons behind it." },
   { title: "Act", text: "Download a PDF report, sanitize the PDF, or review your history." },
 ];
 
@@ -49,7 +49,7 @@ export default function HomePage() {
             Know what's inside a file <span className="text-accent">before</span> you open it.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-2">
-            FileGuard AI combines machine learning, signature detection and structural analysis to assess PDFs, Android apps,
+            FIleSentinel combines machine learning, signature detection and structural analysis to assess PDFs, Android apps,
             executables, documents, archives, e-mails and text messages, and explains every verdict in plain language.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">

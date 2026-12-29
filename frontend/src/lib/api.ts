@@ -1,6 +1,6 @@
-/**
- * Typed client for the FileGuard AI FastAPI backend.
- * All requests go to /api (proxied to http://127.0.0.1:8000 in development).
+﻿/**
+- Typed client for the FIleSentinel FastAPI backend.
+- All requests go to /api (proxied to http://127.0.0.1:8000 in development).
  */
 
 export type Classification = "Low Risk" | "Suspicious" | "High Risk" | "Inconclusive";
@@ -186,12 +186,14 @@ export class ApiError extends Error {
   }
 }
 
+const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`/api${path}`, init);
+    res = await fetch(`${API_BASE}/api${path}`, init);
   } catch {
-    throw new ApiError(0, "Cannot reach the FileGuard backend. Is it running on port 8000?");
+    throw new ApiError(0, "Cannot reach the FIleSentinel backend. Is it running on port 8000?");
   }
   if (!res.ok) {
     let msg = `Request failed (${res.status})`;
@@ -214,7 +216,7 @@ export function uploadFile(
 ): Promise<{ id: string; file_format: string; sha256: string; extension_mismatch: boolean }> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/api/scans");
+    xhr.open("POST", `${API_BASE}/api/scans`);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100));
     };
@@ -228,7 +230,7 @@ export function uploadFile(
       if (xhr.status >= 200 && xhr.status < 300) resolve(body as never);
       else reject(new ApiError(xhr.status, typeof body.detail === "string" ? body.detail : `Upload failed (${xhr.status})`));
     };
-    xhr.onerror = () => reject(new ApiError(0, "Cannot reach the FileGuard backend. Is it running on port 8000?"));
+    xhr.onerror = () => reject(new ApiError(0, "Cannot reach the FIleSentinel backend. Is it running on port 8000?"));
     const form = new FormData();
     form.append("file", file);
     xhr.send(form);
